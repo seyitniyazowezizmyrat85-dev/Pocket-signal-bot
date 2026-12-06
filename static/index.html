@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investing AI — Live Signals</title>
+<style>
+:root{--bg:#06111e;--p:#0b1c2e;--p2:#10263c;--line:#1d4665;--cyan:#16d9ff;--green:#24e5a0;--red:#ff5477;--muted:#91adc2;--white:#eaf7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123b62 0,#06111e 58%);color:var(--white);font:14px system-ui,Arial}
+header{height:68px;border-bottom:1px solid #163b58;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#071321dd;position:sticky;top:0}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:19px}.brand b{color:var(--cyan);text-shadow:0 0 16px #16d9ff88}.tag,.pill{font-size:10px;color:var(--green);border:1px solid #1b8068;padding:5px 8px;border-radius:20px;margin-left:10px}
+.status{color:var(--green);font-size:12px}.wrap{max-width:1380px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,.85fr);gap:16px}
+.panel{background:linear-gradient(145deg,#0d2034f2,#091829f5);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 35px #0005;overflow:hidden;padding:16px}.heading{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;margin:0 0 13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat{padding:13px;border:1px solid #1a3e5b;background:#0a1a2c;border-radius:11px}.stat small{color:var(--muted);display:block;margin-bottom:7px}.stat strong{font-size:17px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}select,button{background:#071726;color:var(--white);border:1px solid #24506f;border-radius:8px;padding:10px;outline:none}button{cursor:pointer;font-weight:800;background:linear-gradient(90deg,var(--cyan),#579bff);color:#03121e;border:0}button:hover{filter:brightness(1.1)}.ghost{background:#102b43;color:#cceeff;border:1px solid #24506f}
+.chart{height:350px;background:linear-gradient(180deg,#071523,#091a2b);border:1px solid #1a3d59;border-radius:10px;overflow:hidden}.chart canvas{width:100%;height:100%;display:block}
+.signal{margin-top:12px;padding:16px;border:1px solid #24506c;border-radius:10px;background:#0b1d30}.signal strong{font-size:27px;display:block;margin:5px 0}.call{color:var(--green)}.put{color:var(--red)}.wait{color:#ffd27a}
+.ai{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;min-height:180px;background:radial-gradient(circle,#0c4162 0,#0a2036 42%,#091827 75%);border:1px solid #17628a;border-radius:13px}.orb{width:95px;height:95px;border-radius:50%;border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 0 18px #16d9ff88,inset 0 0 20px #16d9ff33;margin:10px}.orb b{font-size:27px}.muted{color:var(--muted)}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.field select{width:100%}.wide{width:100%}.notice{font-size:11px;color:#a6bfd0;line-height:1.55;background:#0a1b2c;border:1px solid #1a3b56;padding:11px;border-radius:9px;margin-top:12px}.history{max-height:230px;overflow:auto}.entry{padding:10px 0;border-bottom:1px solid #18364e;display:flex;justify-content:space-between;gap:10px;font-size:12px}.error{color:#ff9caf}.good{color:var(--green)}footer{text-align:center;color:#64859e;font-size:11px;padding:12px 20px 28px}
+@media(max-width:850px){.wrap{grid-template-columns:1fr;padding:12px}.stats{grid-template-columns:1fr 1fr}header{padding:0 14px}.chart{height:285px}}
+</style></head><body>
+<header><div class="brand">INVESTING <b>AI</b><span class="tag">LIVE MARKET DATA</span></div><div class="status" id="status">● Birikme barlanýar</div></header>
+<main class="wrap"><section>
+<div class="stats">
+<div class="stat"><small>Soňky baha</small><strong id="price">—</strong></div>
+<div class="stat"><small>Maglumat çeşmesi</small><strong style="font-size:14px">Twelve Data</strong></div>
+<div class="stat"><small>Soňky täzelenme</small><strong id="updated" style="font-size:14px">—</strong></div>
+</div>
+<div class="panel">
+<h3 class="heading">Hakyky bazar grafigi</h3>
+<div class="toolbar"><select id="symbol"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>EUR/JPY</option><option>USD/CHF</option><option>NZD/USD</option><option>GBP/JPY</option></select>
+<select id="interval"><option value="1min">1 minut</option><option value="5min">5 minut</option><option value="15min">15 minut</option></select>
+<button id="refresh">Maglumaty täzele</button><span class="pill">FOREX</span></div>
+<div class="chart"><canvas id="chart"></canvas></div>
+<div class="signal"><span class="muted">AI TEHNIKI ANALIZ NETIJESI</span><strong id="direction" class="wait">Maglumat garaşylýar</strong><span id="reason" class="muted">Hakyky şemler alnandan soň EMA, RSI we MACD hasaplanar.</span><div style="margin-top:8px" id="confidence" class="muted"></div></div>
+</div>
+<div class="panel" style="margin-top:16px"><h3 class="heading">Signal taryhy</h3><div id="history" class="history muted">Häzirlikçe signal ýok.</div></div>
+</section>
+<aside><div class="panel">
+<h3 class="heading">Analiz dolandyryşy</h3>
+<div class="ai"><div class="muted">TEHNIKI SIGNAL MOTORY</div><div class="orb"><b id="state">AI</b><small style="font-size:9px;color:var(--cyan)">ANALIZ</small></div><div id="aiText" class="muted">Ilki hakyky bazar maglumatyny ýükläň</div></div>
+<div class="field"><label>Minimal signal ynamy</label><select id="threshold"><option value="60">60% — has köp signal</option><option value="70" selected>70% — deňagramly</option><option value="80">80% — saýlanan signallar</option></select></div>
+<button class="wide" id="analyze">HÄZIR ANALIZ ET</button>
+<button class="wide ghost" style="margin-top:8px" id="autorefresh">Awtomatiki täzeleme: ÖÇÜRI</button>
+<div class="notice"><b>Maglumat:</b> Bu programma Twelve Data API arkaly hakyky Forex şemlerini alýar. Signal EMA(9/21), RSI(14), MACD(12/26/9) boýunça düzgün esasly tehniki analizdir; öwredilen ML modeli däl we girdeji kepillendirmeýär. Bu diňe garaşsyz signal guraly, Pocket Option-a sargyt ibermeýär. Brokeriň bahalary bilen maglumat çeşmesiniň bahalary tapawutlanyp biler. OTC maglumatlary goldanylmaýar.</div>
+</div></aside></main><footer>INVESTING AI · Hakyky Forex maglumatlary · Diňe analiz, awtomatiki broker söwdasy ýok</footer>
+<script>
+const $=id=>document.getElementById(id);let candles=[],autoTimer=null,lastAnalysis=null;
+function ema(arr,period){let k=2/(period+1),out=[arr[0]];for(let i=1;i<arr.length;i++)out.push(arr[i]*k+out[i-1]*(1-k));return out}
+function rsi(arr,p=14){if(arr.length<=p)return 50;let gains=0,loss=0;for(let i=arr.length-p;i<arr.length;i++){let d=arr[i]-arr[i-1];if(d>0)gains+=d;else loss-=d}if(!loss)return 100;return 100-100/(1+(gains/p)/(loss/p))}
+function macd(arr){let a=ema(arr,12),b=ema(arr,26),line=arr.map((_,i)=>a[i]-b[i]),sig=ema(line,9);return {line:line.at(-1),sig:sig.at(-1)}}
+function analyse(){if(candles.length<35){$('direction').textContent='Maglumat ýeterlik däl';return}
+let c=candles.map(x=>x.close),e9=ema(c,9),e21=ema(c,21),rv=rsi(c),m=macd(c);
+let bull=(e9.at(-1)>e21.at(-1)?1:0)+(c.at(-1)>e9.at(-1)?1:0)+(rv>52?1:0)+(m.line>m.sig?1:0);
+let bear=(e9.at(-1)<e21.at(-1)?1:0)+(c.at(-1)<e9.at(-1)?1:0)+(rv<48?1:0)+(m.line<m.sig?1:0);
+let dir=bull>=3?'CALL':bear>=3?'PUT':'WAIT',score=Math.round(Math.max(bull,bear)/4*100),min=Number($('threshold').value);
+if(dir!=='WAIT'&&score<min)dir='WAIT';
+let details=`RSI: ${rv.toFixed(1)} · EMA9 ${e9.at(-1)>e21.at(-1)?'EMA21-den ýokary':'EMA21-den aşak'} · MACD ${m.line>m.sig?'pozitiw':'negatiw'}`;
+$('direction').textContent=dir;$('direction').className=dir==='CALL'?'call':dir==='PUT'?'put':'wait';
+$('reason').textContent=details;$('confidence').textContent='Düzgünleriň gabat gelşi: '+score+'% · Statistik kepillik däl';
+$('state').textContent=dir;$('aiText').textContent='Soňky şem boýunça signal täzelendi';lastAnalysis={dir,score};
+let row=document.createElement('div');row.className='entry';let a=document.createElement('span'),b=document.createElement('b');a.textContent=new Date().toLocaleTimeString()+' · '+$('symbol').value;b.textContent=dir+' · '+score+'%';row.append(a,b);$('history').prepend(row);
+}
+function draw(){let c=$('chart'),rect=c.getBoundingClientRect(),dpr=devicePixelRatio||1;c.width=rect.width*dpr;c.height=rect.height*dpr;let x=c.getContext('2d');x.scale(dpr,dpr);let w=rect.width,h=rect.height;if(!candles.length)return;let min=Math.min(...candles.map(v=>v.low)),max=Math.max(...candles.map(v=>v.high)),range=max-min||1,step=w/candles.length;
+x.strokeStyle='#17334a';for(let j=1;j<6;j++){x.beginPath();x.moveTo(0,h*j/6);x.lineTo(w,h*j/6);x.stroke()}
+candles.forEach((v,i)=>{let xx=i*step+step/2,y=a=>h-(a-min)/range*(h-30)-15,up=v.close>=v.open;x.strokeStyle=up?'#24e5a0':'#ff5477';x.fillStyle=x.strokeStyle;x.beginPath();x.moveTo(xx,y(v.high));x.lineTo(xx,y(v.low));x.stroke();let top=y(Math.max(v.open,v.close)),bot=y(Math.min(v.open,v.close));x.fillRect(xx-step*.28,top,step*.56,Math.max(2,bot-top))});
+}
+async function load(){ $('status').textContent='● Maglumat alynýar';$('aiText').textContent='Twelve Data serwerinden şemler alynýar…';try{let q=new URLSearchParams({symbol:$('symbol').value,interval:$('interval').value});let res=await fetch('/api/candles?'+q);let data=await res.json();if(!res.ok)throw Error(data.error||'API ýalňyşlygy');candles=data.values;$('price').textContent=candles.at(-1).close.toFixed(5);$('updated').textContent=new Date().toLocaleTimeString();$('status').textContent='● Hakyky maglumat birikdi';$('status').className='status good';draw();analyse()}catch(e){$('status').textContent='● Maglumat ýok';$('status').className='status error';$('aiText').textContent=e.message;$('direction').textContent='WAIT';$('direction').className='wait';}}
+$('refresh').onclick=load;$('analyze').onclick=()=>{if(candles.length)analyse();else load()};$('symbol').onchange=load;$('interval').onchange=load;
+$('autorefresh').onclick=()=>{if(autoTimer){clearInterval(autoTimer);autoTimer=null;$('autorefresh').textContent='Awtomatiki täzeleme: ÖÇÜRI'}else{load();autoTimer=setInterval(load,60000);$('autorefresh').textContent='Awtomatiki täzeleme: IŞJEŇ'}};
+window.addEventListener('resize',draw);load();
+</script></body></html>
