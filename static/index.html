@@ -52,7 +52,7 @@ let bear=(e9.at(-1)<e21.at(-1)?1:0)+(c.at(-1)<e9.at(-1)?1:0)+(rv<48?1:0)+(m.line
 let dir=bull>=3?'CALL':bear>=3?'PUT':'WAIT',score=Math.round(Math.max(bull,bear)/4*100),min=Number($('threshold').value);
 if(dir!=='WAIT'&&score<min)dir='WAIT';
 let details=`RSI: ${rv.toFixed(1)} · EMA9 ${e9.at(-1)>e21.at(-1)?'EMA21-den ýokary':'EMA21-den aşak'} · MACD ${m.line>m.sig?'pozitiw':'negatiw'}`;
-$('direction').textContent=dir;$('direction').className=dir==='CALL'?'call':dir==='PUT'?'put':'wait';
+$('direction').textContent=dir==='CALL'?'ÝOKARY ↑':dir==='PUT'?'AŞAK ↓':'GARAŞ';
 $('reason').textContent=details;$('confidence').textContent='Düzgünleriň gabat gelşi: '+score+'% · Statistik kepillik däl';
 $('state').textContent=dir;$('aiText').textContent='Soňky şem boýunça signal täzelendi';lastAnalysis={dir,score};
 let row=document.createElement('div');row.className='entry';let a=document.createElement('span'),b=document.createElement('b');a.textContent=new Date().toLocaleTimeString()+' · '+$('symbol').value;b.textContent=dir+' · '+score+'%';row.append(a,b);$('history').prepend(row);
